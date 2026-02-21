@@ -2,29 +2,42 @@
 
 void main() {
 
-int i,j,a,b,m,n;
+int a,b,m,n,c,d;
 int ROW, COL;
+int i,j;
 
-#define ROW = 6;
-#define COL = 2;
-
-int mat1[m] [n];
-int mat2[a] [b];
+float mat1[6] [2];
+float mat2[6] [3];
+float mat3[6] [2];
 
 printf("Enter elements Female matrix row wise: \n");
-for( i = 0; i < ROW; i++ ) {
-  for( j = 0; j < COL; j++ ) {
-  scanf("%d", &mat1[i] [j]);
+for( i = 0; i < 6; i++ ) {
+  for( j = 0; j < 2; j++ ) {
+  scanf("%f", &mat1[i] [j]);
   }
   printf("\n");
 }
 
 printf("Enter elements of Male matrix row wise: \n");
-for( i = 0; i < b; i++ ) {
-  for( j = 0; j < a; j++ ) {
-  scanf("%d", &mat2[i] [j]);
+for( i = 0; i < 6; i++ ) {
+  for( j = 0; j < 2; j++ ) {
+  scanf("%f", &mat2[i] [j]);
   }
   printf("\n");
 }
 
-printf("
+for (i = 0; i < 6; i++) {
+  for (j = 0; j < 2; j++) {
+    mat3[i] [j] = (mat1[i] [j] - mat2[i] [j]);
+  }
+}
+
+printf("Difference matrix mat1 - mat2:\n");
+for (i = 0; i < 6; i++) {
+  for (j = 0; j < 2; j++) {
+  printf("%0.1f\t", mat3[i] [j]);
+  }
+  printf("\n");
+}
+
+}
